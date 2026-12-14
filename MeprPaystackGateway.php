@@ -461,7 +461,7 @@ class MeprPaystackGateway extends MeprBaseRealGateway
   {
     // Make sure there's a valid subscription for this request and this payment hasn't already been recorded
     if (
-      !($sub = MeprSubscription::get_one_by_subscr_id($invoice->subscription['subscription_code'])) && MeprTransaction::txn_exists($invoice->transaction['reference'])
+      !($sub = MeprSubscription::get_one_by_subscr_id($invoice->subscription['subscription_code'])) || MeprTransaction::txn_exists($invoice->transaction['reference'])
     ) {
       return false;
     }
@@ -547,7 +547,7 @@ class MeprPaystackGateway extends MeprBaseRealGateway
 
     // Make sure there's a valid subscription for this request and this payment hasn't already been recorded
     if (
-      !($sub = $this::get_subscr_by_plan_code($charge->plan['plan_code'])) && MeprTransaction::txn_exists($charge->reference)
+      !($sub = $this::get_subscr_by_plan_code($charge->plan['plan_code'])) || MeprTransaction::txn_exists($charge->reference)
     ) {
       return false;
     }
