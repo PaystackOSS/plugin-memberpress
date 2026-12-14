@@ -1368,6 +1368,11 @@ class MeprPaystackGateway extends MeprBaseRealGateway
       } else if (
         $request->event == 'invoice.create' || $request->event == 'invoice.update'
       ) {
+        // An unpaid invoice is a notice before the charge, not a failure (failures come as invoice.payment_failed).
+        if (empty($obj['paid'])) {
+          return;
+        }
+
         // Record subscription for an recurring charge
         return $this->record_subscription_payment();
       } else if ($request->event == 'invoice.payment_failed') {
